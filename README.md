@@ -73,4 +73,10 @@ Expected output:
 
 *Lab writeups*
 
-Writeups for the security labs are available in [writeups/README.md](writeups/README.md).
+Writeups for the security labs are available in [writeups/](writeups/).
+
+*Reference notes*
+
+General Kubernetes notes are available in [docs/kubernetes-fundamentals.md](docs/kubernetes-fundamentals.md).
+
+Useful Kubernetes commands are available in [docs/kubectl-commands.md](docs/kubectl-commands.md).
