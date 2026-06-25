@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: vulnerable-web
+  namespace: workshop
+
+spec:
+  selector:
+    app: vulnerable-web
+
+  ports:
+    - port: 80
+      targetPort: 8080
+
+  type: ClusterIP

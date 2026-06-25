@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: vulnerable-web
+  namespace: workshop
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: vulnerable-web
+
+  template:
+    metadata:
+      labels:
+        app: vulnerable-web
+
+    spec:
+      serviceAccountName: workshop-sa
+
+      containers:
+      - name: vulnerable-web
+        image: vulnerable-web:latest
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 8080
+
+        securityContext:
+          runAsUser: 0
+
+        envFrom:
+          - configMapRef: 
+              name: app-config 
+
+          - secretRef: 
+              name: app-secret
+
+        volumeMounts:
+        - name: host-root
+          mountPath: /host
+
+      volumes:
+      - name: host-root
+        hostPath:
+          path: /
+          type: Directory

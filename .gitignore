@@ -1,0 +1,39 @@
+# Local Codex/agent state
+.agents/
+.codex/
+
+# Local Kubernetes and Minikube files
+.kube/
+.minikube/
+kubeconfig
+*.kubeconfig
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example

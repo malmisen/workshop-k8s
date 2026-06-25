@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+
+metadata:
+  name: workshop-binding
+  namespace: workshop
+
+subjects:
+  - kind: ServiceAccount
+    name: workshop-sa
+    namespace: workshop
+
+roleRef:
+  kind: Role
+  name: workshop-role
+  apiGroup: rbac.authorization.k8s.io

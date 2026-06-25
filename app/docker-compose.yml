@@ -1,0 +1,8 @@
+services:
+vulnerable-web:
+build:
+context: ./app
+image: vulnerable-web
+container_name: vulnerable-web
+ports:
+- "8080:8080"
