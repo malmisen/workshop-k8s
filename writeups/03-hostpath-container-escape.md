@@ -165,3 +165,11 @@ This means the root process inside the container can read and potentially modify
 - Run containers as non-root.
 - Use Pod Security Standards, admission controllers, or policy tools to block dangerous `hostPath` mounts.
 - Monitor and review workloads that request host access.
+
+## Other paths an attacker might investigate
+
+Finding the node's entire root filesystem already mounted inside a container is uncommon in real environments. However, a similar path can appear if an attacker compromises a ServiceAccount with permission to create pods or update deployments.
+
+For example, imagine the previous lab led to a ServiceAccount that could modify workloads. An attacker could create a new pod, or patch an existing deployment, so that the node's filesystem is mounted into the pod with a dangerous `hostPath` volume. After that pod starts, the attacker could move laterally into it and access the node filesystem through the mount.
+
+This is why write access to workloads can be high impact. The permission to create or update pods is not just an application deployment permission; in weakly controlled clusters, it can become a path to node compromise.

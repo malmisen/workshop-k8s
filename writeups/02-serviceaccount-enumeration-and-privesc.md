@@ -199,7 +199,6 @@ A `default` ServiceAccount is not cluster-admin by default. Normally, it has ver
 ## What did we learn?
 
 - Pods often have ServiceAccount tokens mounted automatically.
-- A compromised pod can use its token against the Kubernetes API.
 - RBAC controls what the token is allowed to do.
 - Read permissions can be dangerous because they help an attacker enumerate the cluster.
 - Without NetworkPolicy, a compromised pod can often reach internal services.
@@ -213,3 +212,19 @@ A `default` ServiceAccount is not cluster-admin by default. Normally, it has ver
 - Use NetworkPolicies to restrict pod-to-pod traffic.
 - Separate internal admin functionality from regular workloads.
 - Remove command injection vulnerabilities from all applications, not only internet-facing ones.
+
+## Other paths an attacker might investigate
+
+The `internal-admin` path is only one possible route after compromising a pod.In a real cluster, an attacker would usually enumerate broadly and look for several possible next steps.
+
+They might read Kubernetes Secrets if their ServiceAccount has permission. Secrets can contain database passwords, API keys, registry credentials, cloud credentials, or application tokens. This is why read access to Secrets is high impact.
+
+They might inspect ConfigMaps. ConfigMaps should not contain sensitive data, but they often reveal useful information such as internal URLs, database hostnames, feature flags, environment names, or references to Secret names.
+
+They might enumerate Services and Endpoints to discover internal systems that are not exposed outside the cluster. A `ClusterIP` service is internal, but it is often reachable from other pods unless NetworkPolicies block the traffic.
+
+They might look for interesting ServiceAccounts by inspecting pods and deployments. Names like `admin`, `backup`, `deployer`, `runner`, `operator`, or `debug` can indicate workloads worth investigating.
+
+If RBAC allows write access to workloads, the impact can be much higher. An attacker may be able to create pods, patch deployments, mount Secrets, use dangerous `hostPath` volumes, or run containers with weaker security settings.
+
+In cloud environments, the attacker may also look for cloud credentials or workload identity tokens. A Kubernetes compromise can sometimes become a cloud account compromise.
